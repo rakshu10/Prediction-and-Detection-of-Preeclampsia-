@@ -1,0 +1,11 @@
+Patient_Name,Patient_ID,Age,BMI,Systolic_BP,Diastolic_BP,Mean_UtA_PI,Gravidity
+Priya ,MRN001,28,24.5,120,78,1.1,1
+Preeti ,MRN002,32,28.3,145,92,1.6,2
+Gayatri ,MRN003,25,22.1,118,76,1,1
+Ananta,MRN004,35,31.2,158,98,1.8,3
+Sumitra,MRN005,29,25.8,132,84,1.3,2
+Harshitha,MRN006,38,33.5,162,105,2,4
+Prema ,MRN007,26,23.4,125,80,1.2,1
+Lakshmi,MRN008,31,27.9,140,88,1.5,2
+Shanti,MRN009,27,24.1,122,79,1.1,1
+Betty ,MRN010,34,29.6,148,94,1.7,3

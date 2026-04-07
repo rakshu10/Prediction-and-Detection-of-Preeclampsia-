@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Architecture Diagram - Clinical Preeclampsia Detection System</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media print {
+    .print-btn { display: none; }
+    body { padding: 10px; }
+  }
+
+  .print-btn {
+    position: fixed; top: 15px; right: 15px;
+    background: #1565C0; color: white;
+    border: none; padding: 10px 22px;
+    border-radius: 6px; font-size: 14px;
+    cursor: pointer; z-index: 999;
+  }
+
+  h1 { font-size: 20px; color: #0D47A1; text-align: center; margin-bottom: 4px; }
+  .subtitle { font-size: 12px; color: #777; text-align: center; margin-bottom: 28px; }
+
+  /* ── LAYER ── */
+  .layer {
+    width: 760px;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 4px;
+  }
+
+  .layer-title {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: white;
+    padding: 5px 18px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .l1 { background: #E3F2FD; border: 2px solid #1565C0; }
+  .l1 .layer-title { background: #1565C0; }
+
+  .l2 { background: #E8EAF6; border: 2px solid #3949AB; }
+  .l2 .layer-title { background: #3949AB; }
+
+  .l3 { background: #F3E5F5; border: 2px solid #7B1FA2; }
+  .l3 .layer-title { background: #7B1FA2; }
+
+  .l4 { background: #FFF3E0; border: 2px solid #E65100; }
+  .l4 .layer-title { background: #E65100; }
+
+  /* ── BOXES ── */
+  .boxes {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .box {
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 120px;
+    flex: 1;
+  }
+
+  .box .sub {
+    font-size: 10px;
+    font-weight: normal;
+    color: #444;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .b1 { background: #BBDEFB; color: #0D47A1; border: 1.5px solid #1565C0; }
+  .b2 { background: #C5CAE9; color: #1A237E; border: 1.5px solid #3949AB; }
+  .b3 { background: #E1BEE7; color: #4A148C; border: 1.5px solid #7B1FA2; }
+  .b4 { background: #FFE0B2; color: #BF360C; border: 1.5px solid #E65100; }
+
+  /* ── ARROW ── */
+  .arr {
+    font-size: 24px;
+    color: #546E7A;
+    text-align: center;
+    width: 760px;
+    margin: 2px 0;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap;
+    gap: 16px; justify-content: center;
+    margin-top: 22px;
+  }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #333; }
+  .leg-box { width: 16px; height: 16px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Save as PDF</button>
+
+<h1>🏥 Clinical Preeclampsia Detection System</h1>
+<p class="subtitle">System Architecture Diagram</p>
+
+<!-- ══════════════════════
+     LAYER 1 — PRESENTATION
+══════════════════════ -->
+<div class="layer l1">
+  <div class="layer-title">🎨 PRESENTATION LAYER</div>
+  <div class="boxes">
+    <div class="box b1">🔐 Login Page
+      <div class="sub">Username & Password<br>Authentication UI</div>
+    </div>
+    <div class="box b1">🏠 Dashboard
+      <div class="sub">Navigation Hub<br>4 Module Buttons</div>
+    </div>
+    <div class="box b1">🩺 Detection Page
+      <div class="sub">Single Patient<br>Input Form</div>
+    </div>
+    <div class="box b1">📊 Prediction Page
+      <div class="sub">Risk Assessment<br>Input Form</div>
+    </div>
+    <div class="box b1">🏥 Bulk Screening
+      <div class="sub">CSV File<br>Upload Page</div>
+    </div>
+    <div class="box b1">📈 Analytics Page
+      <div class="sub">Charts &<br>Metrics View</div>
+    </div>
+  </div>
+</div>
+
+<div class="arr">↕</div>
+
+<!-- ══════════════════════
+     LAYER 2 — BUSINESS
+══════════════════════ -->
+<div class="layer l2">
+  <div class="layer-title">💼 BUSINESS LAYER</div>
+  <div class="boxes">
+    <div class="box b2">🔒 Authentication
+      <div class="sub">Validate credentials<br>Manage session state</div>
+    </div>
+    <div class="box b2">🧮 BMI Calculation
+      <div class="sub">weight ÷ height(m)²<br>Auto-compute from inputs</div>
+    </div>
+    <div class="box b2">🔧 Feature Engineering
+      <div class="sub">Build 6-param vector<br>[age, bmi, bp, uta_pi, gravidity]</div>
+    </div>
+    <div class="box b2">📋 Patient Record
+      <div class="sub">Save results with<br>timestamp to CSV</div>
+    </div>
+    <div class="box b2">📄 Report Generation
+      <div class="sub">Build PDF report<br>via ReportLab</div>
+    </div>
+  </div>
+</div>
+
+<div class="arr">↕</div>
+
+<!-- ══════════════════════
+     LAYER 3 — SERVICE
+══════════════════════ -->
+<div class="layer l3">
+  <div class="layer-title">⚙️ SERVICE LAYER — ClinicalPreeclampsiaSystem</div>
+  <div class="boxes">
+    <div class="box b3">⚖️ StandardScaler
+      <div class="sub">Normalize features<br>z = (x − μ) / σ<br>clinical_scaler.pkl</div>
+    </div>
+    <div class="box b3">🌲 Random Forest
+      <div class="sub">Preeclampsia Detection<br>Binary Output: 0 / 1<br>Confidence Score<br>Accuracy &gt; 85%</div>
+    </div>
+    <div class="box b3">📈 Gradient Boosting
+      <div class="sub">Risk Prediction<br>Probability: 0.0 – 1.0<br>Risk Stratification<br>Accuracy &gt; 85%</div>
+    </div>
+    <div class="box b3">🔍 Feature Importance
+      <div class="sub">Gini Importance<br>from Random Forest<br>6 feature scores</div>
+    </div>
+    <div class="box b3">📊 Risk Stratification
+      <div class="sub">High ≥70%<br>Moderate 40–70%<br>Low 20–40%<br>Minimal &lt;20%</div>
+    </div>
+  </div>
+</div>
+
+<div class="arr">↕</div>
+
+<!-- ══════════════════════
+     LAYER 4 — DATA SERVICE
+══════════════════════ -->
+<div class="layer l4">
+  <div class="layer-title">🗄️ DATA SERVICE LAYER</div>
+  <div class="boxes">
+    <div class="box b4">📊 Training Dataset
+      <div class="sub">preeclampsia_dataset.csv<br>Clinical patient records</div>
+    </div>
+    <div class="box b4">🌲 Detection Model
+      <div class="sub">preeclampsia_detection<br>_model.pkl</div>
+    </div>
+    <div class="box b4">📈 Prediction Model
+      <div class="sub">preeclampsia_prediction<br>_model.pkl</div>
+    </div>
+    <div class="box b4">⚖️ Scaler File
+      <div class="sub">clinical_scaler.pkl<br>Fitted StandardScaler</div>
+    </div>
+    <div class="box b4">📋 Patient Records
+      <div class="sub">patient_records.csv<br>Saved detection results</div>
+    </div>
+    <div class="box b4">📥 Bulk Results
+      <div class="sub">bulk_screening<br>_results.csv</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg"><div class="leg-box" style="background:#BBDEFB;border:2px solid #1565C0"></div> Presentation Layer</div>
+  <div class="leg"><div class="leg-box" style="background:#C5CAE9;border:2px solid #3949AB"></div> Business Layer</div>
+  <div class="leg"><div class="leg-box" style="background:#E1BEE7;border:2px solid #7B1FA2"></div> Service Layer</div>
+  <div class="leg"><div class="leg-box" style="background:#FFE0B2;border:2px solid #E65100"></div> Data Service Layer</div>
+</div>
+
+</body>
+</html>

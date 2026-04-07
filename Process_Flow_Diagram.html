@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinical Preeclampsia Detection System - Process Flow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 30px; }
+
+  @media print {
+    body { background: white; padding: 10px; }
+    .no-print { display: none; }
+    .page-break { page-break-before: always; }
+  }
+
+  .print-btn {
+    position: fixed; top: 20px; right: 20px;
+    background: #1565C0; color: white;
+    border: none; padding: 12px 24px;
+    border-radius: 8px; font-size: 16px;
+    cursor: pointer; z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .print-btn:hover { background: #0D47A1; }
+
+  h1 {
+    text-align: center; color: #0D47A1;
+    font-size: 26px; margin-bottom: 6px;
+  }
+  .subtitle {
+    text-align: center; color: #555;
+    font-size: 13px; margin-bottom: 30px;
+  }
+
+  /* ── FLOW CONTAINER ── */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* ── BOXES ── */
+  .box {
+    border-radius: 10px; padding: 12px 20px;
+    text-align: center; font-size: 13px;
+    font-weight: bold; width: 320px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .box .sub { font-size: 11px; font-weight: normal; color: #555; margin-top: 4px; }
+
+  .start    { background: #1565C0; color: white; border-radius: 50px; }
+  .end      { background: #1B5E20; color: white; border-radius: 50px; }
+  .process  { background: #E3F2FD; color: #0D47A1; border: 2px solid #1565C0; }
+  .decision { background: #FFF8E1; color: #E65100; border: 2px solid #FF8F00;
+              transform: none; clip-path: none; border-radius: 6px; }
+  .ml       { background: #F3E5F5; color: #6A1B9A; border: 2px solid #8E24AA; }
+  .output   { background: #E8F5E9; color: #1B5E20; border: 2px solid #388E3C; }
+  .store    { background: #FFF3E0; color: #E65100; border: 2px solid #FB8C00; }
+  .section-label {
+    font-size: 12px; font-weight: bold; color: white;
+    background: #37474F; padding: 4px 16px;
+    border-radius: 20px; margin: 10px 0 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ── ARROWS ── */
+  .arrow { font-size: 22px; color: #1565C0; line-height: 1; margin: 2px 0; }
+  .arrow-label { font-size: 11px; color: #888; margin: -2px 0 2px; }
+
+  /* ── PARALLEL BRANCHES ── */
+  .branch-row {
+    display: flex; flex-direction: row;
+    justify-content: center; align-items: flex-start;
+    gap: 30px; width: 100%;
+  }
+  .branch { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .branch-title {
+    font-size: 11px; font-weight: bold; color: white;
+    padding: 3px 12px; border-radius: 12px; margin-bottom: 4px;
+  }
+  .blue-title  { background: #1565C0; }
+  .purple-title{ background: #6A1B9A; }
+  .green-title { background: #2E7D32; }
+  .orange-title{ background: #E65100; }
+
+  .h-line {
+    width: 700px; height: 2px;
+    background: #1565C0; margin: 6px 0;
+  }
+  .h-line-sm {
+    width: 400px; height: 2px;
+    background: #8E24AA; margin: 6px 0;
+  }
+
+  /* ── RISK TABLE ── */
+  table { border-collapse: collapse; width: 680px; margin: 10px 0; font-size: 12px; }
+  th { background: #1565C0; color: white; padding: 7px 12px; }
+  td { padding: 6px 12px; border: 1px solid #ccc; text-align: center; }
+  tr:nth-child(even) td { background: #f5f5f5; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin: 20px 0 10px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px; font-size: 12px;
+  }
+  .legend-box {
+    width: 18px; height: 18px; border-radius: 4px;
+  }
+
+  .divider {
+    width: 680px; border: none;
+    border-top: 2px dashed #ccc; margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
+
+<h1>🏥 Clinical Preeclampsia Detection System</h1>
+<p class="subtitle">Complete Process Flow Diagram &nbsp;|&nbsp; AI/ML Based Detection & Risk Prediction</p>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-box" style="background:#1565C0"></div> Start/End</div>
+  <div class="legend-item"><div class="legend-box" style="background:#E3F2FD;border:2px solid #1565C0"></div> Process</div>
+  <div class="legend-item"><div class="legend-box" style="background:#FFF8E1;border:2px solid #FF8F00"></div> Decision</div>
+  <div class="legend-item"><div class="legend-box" style="background:#F3E5F5;border:2px solid #8E24AA"></div> ML Model</div>
+  <div class="legend-item"><div class="legend-box" style="background:#E8F5E9;border:2px solid #388E3C"></div> Output</div>
+  <div class="legend-item"><div class="legend-box" style="background:#FFF3E0;border:2px solid #FB8C00"></div> Storage</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 1 — SYSTEM STARTUP
+════════════════════════════════════════════════ -->
+<div class="flow">
+
+  <div class="section-label">PHASE 1 — SYSTEM STARTUP</div>
+
+  <div class="box start">🚀 START — Launch Application<div class="sub">streamlit run clinical_app.py</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">⚙️ Load ML System (cached)<div class="sub">@st.cache_resource → ClinicalPreeclampsiaSystem()</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">📦 Load Trained Models from Disk<div class="sub">preeclampsia_detection_model.pkl &nbsp;|&nbsp; preeclampsia_prediction_model.pkl &nbsp;|&nbsp; clinical_scaler.pkl</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box decision">❓ Models Loaded Successfully?</div>
+
+  <div class="branch-row" style="margin-top:6px;">
+    <div class="branch">
+      <div class="arrow-label" style="color:green">✅ YES</div>
+      <div class="box output" style="width:200px;">✔ System Ready</div>
+    </div>
+    <div class="branch">
+      <div class="arrow-label" style="color:red">❌ NO</div>
+      <div class="box store" style="width:200px;">⚠ Raise Exception<div class="sub">Run train_clinical_models.py</div></div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top:8px;">↓</div>
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 2 — AUTHENTICATION
+════════════════════════════════════════════════ -->
+  <div class="section-label">PHASE 2 — USER AUTHENTICATION</div>
+
+  <div class="box process">🌐 Show Login Page<div class="sub">Username + Password Input</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box decision">❓ Credentials Valid?<div class="sub">admin / password@123</div></div>
+
+  <div class="branch-row" style="margin-top:6px;">
+    <div class="branch">
+      <div class="arrow-label" style="color:green">✅ YES</div>
+      <div class="box output" style="width:200px;">🔓 Set logged_in = True<div class="sub">Redirect to Dashboard</div></div>
+    </div>
+    <div class="branch">
+      <div class="arrow-label" style="color:red">❌ NO</div>
+      <div class="box store" style="width:200px;">🚫 Show Error<div class="sub">"Invalid Credentials"</div></div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top:8px;">↓</div>
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 3 — DASHBOARD
+════════════════════════════════════════════════ -->
+  <div class="section-label">PHASE 3 — CLINICAL DASHBOARD</div>
+
+  <div class="box process">🏠 Clinical Decision Dashboard<div class="sub">4 Navigation Options</div></div>
+  <div class="arrow">↓</div>
+
+  <!-- 4 branches -->
+  <div class="h-line"></div>
+  <div class="branch-row">
+    <div class="branch">
+      <div class="branch-title blue-title">🩺 Detection</div>
+      <div class="box process" style="width:155px;font-size:11px;">Single Patient<br>Detection Page</div>
+    </div>
+    <div class="branch">
+      <div class="branch-title purple-title">📊 Prediction</div>
+      <div class="box process" style="width:155px;font-size:11px;">Risk Prediction<br>Page</div>
+    </div>
+    <div class="branch">
+      <div class="branch-title green-title">📈 Analytics</div>
+      <div class="box process" style="width:155px;font-size:11px;">Analytics<br>Dashboard</div>
+    </div>
+    <div class="branch">
+      <div class="branch-title orange-title">🏥 Bulk</div>
+      <div class="box process" style="width:155px;font-size:11px;">Bulk Screening<br>Page</div>
+    </div>
+  </div>
+  <div class="h-line"></div>
+
+  <div class="arrow">↓</div>
+
+</div><!-- end .flow -->
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 4A — DETECTION
+════════════════════════════════════════════════ -->
+<div class="flow">
+
+  <div class="section-label">PHASE 4A — SINGLE PATIENT DETECTION</div>
+
+  <div class="box process">📝 Enter Patient Data<div class="sub">Name, ID, Age, Height, Weight, Systolic BP, Diastolic BP, Mean UtA PI, Gravidity</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">🧮 Auto-Calculate BMI<div class="sub">BMI = weight(kg) / (height(m))²</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">🔧 Build Feature Vector (shape: 1×6)<div class="sub">[age, bmi, systolic_bp, diastolic_bp, mean_uta_pi, gravidity]</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box ml">⚖️ StandardScaler — Normalize Features<div class="sub">z = (x − μ) / σ &nbsp;|&nbsp; clinical_scaler.pkl</div></div>
+  <div class="arrow">↓</div>
+
+  <!-- Two ML models side by side -->
+  <div class="h-line-sm"></div>
+  <div class="branch-row">
+    <div class="branch">
+      <div class="branch-title blue-title">Detection Model</div>
+      <div class="box ml" style="width:220px;font-size:11px;">🌲 Random Forest Classifier<div class="sub">predict() → 0 or 1<br>predict_proba() → [prob_no, prob_yes]</div></div>
+      <div class="arrow">↓</div>
+      <div class="box output" style="width:220px;font-size:11px;">Binary Result<div class="sub">0 = No Preeclampsia<br>1 = Preeclampsia Detected</div></div>
+      <div class="arrow">↓</div>
+      <div class="box output" style="width:220px;font-size:11px;">Confidence Score<div class="sub">≥80% → Confirmed<br>60-80% → Likely<br>&lt;60% → Suspected</div></div>
+    </div>
+    <div class="branch">
+      <div class="branch-title purple-title">Prediction Model</div>
+      <div class="box ml" style="width:220px;font-size:11px;">📈 Gradient Boosting Classifier<div class="sub">predict_proba() → risk_prob (0.0–1.0)</div></div>
+      <div class="arrow">↓</div>
+      <div class="box output" style="width:220px;font-size:11px;">Risk Probability Score<div class="sub">Continuous value 0.0 → 1.0</div></div>
+      <div class="arrow">↓</div>
+      <div class="box output" style="width:220px;font-size:11px;">Risk Stratification<div class="sub">≥70% → High Risk<br>40-70% → Moderate<br>20-40% → Low<br>&lt;20% → Minimal</div></div>
+    </div>
+  </div>
+  <div class="h-line-sm"></div>
+
+  <div class="arrow">↓</div>
+
+  <div class="box ml">🔍 Feature Importance Extraction<div class="sub">Random Forest feature_importances_ → dict(feature: score)</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box output">📊 Display Results<div class="sub">Diagnosis | Confidence | Risk Level | Gauge Chart</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box store">💾 Save to patient_records.csv<div class="sub">Append record with timestamp</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box output">📄 Generate & Download PDF Report<div class="sub">ReportLab → {PatientName}_Detection_Report.pdf</div></div>
+
+  <div class="arrow">↓</div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 4B — BULK SCREENING
+════════════════════════════════════════════════ -->
+<div class="flow">
+
+  <div class="section-label">PHASE 4B — BULK PATIENT SCREENING</div>
+
+  <div class="box process">📁 Upload CSV File<div class="sub">Columns: Patient Name, ID, Age, BMI, Systolic BP, Diastolic BP, Mean UtA PI, Gravidity</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">👁️ Preview Uploaded Data<div class="sub">st.dataframe() — show all rows</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box process">🔁 Loop Each Patient Row<div class="sub">df.iterrows() → patient_data dict</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box ml">🤖 analyze_single_patient() per row<div class="sub">Feature vector → Scale → RF + GBM → Result</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box output">📋 Collect All Results → DataFrame<div class="sub">Patient Name | ID | Diagnosis | Risk Level | Risk Probability</div></div>
+  <div class="arrow">↓</div>
+
+  <!-- Analytics -->
+  <div class="h-line-sm"></div>
+  <div class="branch-row">
+    <div class="branch">
+      <div class="branch-title blue-title">📊 Gauge</div>
+      <div class="box output" style="width:180px;font-size:11px;">Average Risk<br>Probability Gauge</div>
+    </div>
+    <div class="branch">
+      <div class="branch-title purple-title">🥧 Pie Chart</div>
+      <div class="box output" style="width:180px;font-size:11px;">Risk Level<br>Distribution</div>
+    </div>
+    <div class="branch">
+      <div class="branch-title green-title">📉 Histogram</div>
+      <div class="box output" style="width:180px;font-size:11px;">Risk Probability<br>Distribution</div>
+    </div>
+  </div>
+  <div class="h-line-sm"></div>
+
+  <div class="arrow">↓</div>
+
+  <div class="box store">📥 Download Bulk Results CSV<div class="sub">bulk_screening_results.csv</div></div>
+
+  <div class="arrow">↓</div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 4C — ANALYTICS
+════════════════════════════════════════════════ -->
+<div class="flow">
+
+  <div class="section-label">PHASE 4C — ANALYTICS DASHBOARD</div>
+
+  <div class="box process">📂 Read patient_records.csv<div class="sub">All historical detection records</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box decision">❓ Records Exist?</div>
+
+  <div class="branch-row" style="margin-top:6px;">
+    <div class="branch">
+      <div class="arrow-label" style="color:green">✅ YES</div>
+      <div class="box output" style="width:200px;font-size:11px;">Show Metrics<div class="sub">Total | High | Moderate | Low | Minimal</div></div>
+      <div class="arrow">↓</div>
+      <div class="box output" style="width:200px;font-size:11px;">🥧 Risk Distribution<br>Pie Chart</div>
+    </div>
+    <div class="branch">
+      <div class="arrow-label" style="color:red">❌ NO</div>
+      <div class="box store" style="width:200px;font-size:11px;">ℹ️ Show Info Message<div class="sub">"No records available yet"</div></div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top:8px;">↓</div>
+
+<!-- ═══════════════════════════════════════════════
+     PHASE 5 — END
+════════════════════════════════════════════════ -->
+  <div class="section-label">PHASE 5 — SESSION END</div>
+
+  <div class="box process">🚪 User Clicks Logout<div class="sub">logged_in = False → Redirect to Login</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="box end">🏁 END — Session Terminated</div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     ML PIPELINE SUMMARY TABLE
+════════════════════════════════════════════════ -->
+<div style="display:flex;flex-direction:column;align-items:center;margin-top:10px;">
+  <div class="section-label">ML PIPELINE SUMMARY</div>
+  <table>
+    <tr>
+      <th>Step</th><th>Component</th><th>Algorithm</th><th>Input</th><th>Output</th>
+    </tr>
+    <tr>
+      <td>1</td><td>Feature Engineering</td><td>BMI Calculation</td><td>Height, Weight</td><td>BMI value</td>
+    </tr>
+    <tr>
+      <td>2</td><td>Feature Vector</td><td>NumPy Array</td><td>6 clinical params</td><td>Shape (1×6)</td>
+    </tr>
+    <tr>
+      <td>3</td><td>Normalization</td><td>StandardScaler</td><td>Raw features</td><td>Scaled features</td>
+    </tr>
+    <tr>
+      <td>4</td><td>Detection</td><td>Random Forest</td><td>Scaled features</td><td>Binary + Confidence</td>
+    </tr>
+    <tr>
+      <td>5</td><td>Risk Prediction</td><td>Gradient Boosting</td><td>Scaled features</td><td>Risk probability</td>
+    </tr>
+    <tr>
+      <td>6</td><td>Feature Importance</td><td>RF Gini Importance</td><td>Trained RF model</td><td>Feature scores</td>
+    </tr>
+    <tr>
+      <td>7</td><td>Risk Stratification</td><td>Threshold Logic</td><td>Risk probability</td><td>High/Moderate/Low/Minimal</td>
+    </tr>
+    <tr>
+      <td>8</td><td>Diagnosis Label</td><td>Confidence Mapping</td><td>Prediction + Confidence</td><td>Clinical diagnosis text</td>
+    </tr>
+  </table>
+
+  <br>
+  <p style="font-size:11px;color:#888;text-align:center;">
+    Clinical Preeclampsia Detection System &nbsp;|&nbsp; For Healthcare Professionals &nbsp;|&nbsp; Clinical Decision Support Tool
+  </p>
+</div>
+
+</body>
+</html>

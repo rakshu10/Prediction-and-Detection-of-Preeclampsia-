@@ -1,0 +1,41 @@
+# Model Configuration
+models:
+  preeclampsia:
+    algorithm: "KNN"
+    hyperparameters:
+      n_neighbors: [3, 5, 7, 9, 11]
+      weights: ['uniform', 'distance']
+      metric: ['euclidean', 'manhattan', 'minkowski']
+    
+  maternal_health:
+    algorithm: "RandomForest"
+    hyperparameters:
+      n_estimators: [100, 200, 300]
+      max_depth: [10, 20, None]
+      min_samples_split: [2, 5, 10]
+    
+  advanced_preeclampsia:
+    algorithms: ["RandomForest", "GradientBoosting", "LogisticRegression"]
+    use_shap: true
+    calibration_analysis: true
+
+# Data Configuration
+data:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+# Feature Selection
+feature_selection:
+  methods: ["ICA", "SPD", "Univariate"]
+  ica_params:
+    n_countries: 30
+    n_imperialists: 8
+    n_epochs: 20
+  
+# Performance Thresholds
+thresholds:
+  min_accuracy: 0.70
+  min_auc: 0.75
+  high_risk_threshold: 0.7
+  medium_risk_threshold: 0.3
